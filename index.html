@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Abu's Portfolio — Video Editor &amp; Meta Ads Creator</title>
+    <meta
+      name="description"
+      content="Portfolio of Abu Siddiq — Video Editor, Meta Ads Creator, and Content Creator. Consistent, Affordable, Quality. 30+ Hired Works and 500+ Completed Works."
+    />
+    <meta property="og:title" content="Abu's Portfolio — Video Editor &amp; Meta Ads Creator" />
+    <meta
+      property="og:description"
+      content="My approach combines creativity with technical precision. Editing dynamic videos and crafting compelling Meta ads to maximize impact and engagement."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/abu%20image.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/LOGO.png" />
+
+    <!-- Google Fonts: Outfit (Display), DM Sans (Body), JetBrains Mono (Tabular Metrics) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash & bypass intro immediately if already seen in session -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var preferred =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.setAttribute('data-theme', saved || preferred);
+          var reduce =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduce || sessionStorage.getItem('abu-intro-seen') === '1') {
+            document.documentElement.classList.add('intro-bypass');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <!-- Skip to Main Content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Custom 3-Second Monochrome Brand Intro -->
+    <div id="preloader" class="preloader" role="dialog" aria-label="Brand Introduction" aria-hidden="false">
+      <div class="preloader-spotlight" id="preloader-spotlight" aria-hidden="true"></div>
+      <div class="preloader-grain" aria-hidden="true"></div>
+
+      <div class="preloader-stage">
+        <div class="preloader-signature" id="preloader-signature">
+          <div class="preloader-emblem" id="preloader-emblem" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="M15 32L24 15L33 32" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="18" y1="27" x2="30" y2="27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="preloader-wordmark-wrap">
+            <div class="preloader-wordmark" id="preloader-wordmark" aria-label="ABU SIDDIQ">
+              <span class="word-mask"><span class="word-part word-first">ABU</span></span>
+              <span class="word-mask"><span class="word-part word-last">SIDDIQ</span></span>
+            </div>
+            <div class="preloader-light-sweep" id="preloader-light-sweep" aria-hidden="true"></div>
+          </div>
+
+          <div class="preloader-rule" id="preloader-rule" aria-hidden="true"></div>
+          <p class="preloader-role-tag" id="preloader-role-tag">Video Editor &middot; Meta Ads</p>
+        </div>
+      </div>
+
+      <button type="button" id="preloader-skip-btn" class="preloader-skip-btn" aria-label="Skip intro animation">
+        <span>Skip Intro</span>
+      </button>
+    </div>
+
+    <!-- Custom Desktop Cursor -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+      <span class="cursor-label" id="cursor-label"></span>
+    </div>
+
+    <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Mark -->
+        <a href="#hero" class="nav-brand" id="nav-brand-link">
+          <img src="/LOGO.png" alt="" class="nav-brand-logo" aria-hidden="true" />
+          <span id="nav-brand-name">Abu Siddiq</span>
+        </a>
+
+        <!-- Zone 2: Single-Line Navigation Links -->
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#projects" class="nav-link" data-section="projects">Recent Works</a>
+          <a href="#advertising" class="nav-link" data-section="advertising">Meta Ads</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Primary Action + Mobile Menu Trigger -->
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-primary btn-sm nav-cta">Get in Touch</a>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+      <div class="mobile-menu-header">
+        <span class="nav-brand" id="mobile-brand-name">Abu Siddiq</span>
+        <button type="button" id="mobile-menu-close" class="icon-btn" aria-label="Close navigation menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile Menu Links">
+        <a href="#about" class="mobile-nav-link">01. About Me</a>
+        <a href="#showreel" class="mobile-nav-link">02. Featured Reel</a>
+        <a href="#projects" class="mobile-nav-link">03. Recent Works</a>
+        <a href="#advertising" class="mobile-nav-link">04. Meta Ads &amp; Growth</a>
+        <a href="#skills" class="mobile-nav-link">05. Skills &amp; Services</a>
+        <a href="#contact" class="mobile-nav-link">06. Get in Touch</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <button type="button" class="btn btn-outline btn-full theme-toggle-trigger">
+          <i data-lucide="sun-moon" aria-hidden="true"></i>
+          <span class="theme-toggle-text">Switch to Dark Theme</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-full mobile-cta-link">Get in Touch</a>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- SECTION 01 — CINEMATIC MONOCHROME PORTRAIT HERO -->
+      <section id="hero" class="hero-section">
+        <div class="hero-atmosphere" aria-hidden="true"></div>
+        <div class="hero-film-grain" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-split">
+            <div class="hero-inner">
+              <p class="hero-kicker" id="hero-kicker">
+                <span id="hero-brand-statement">Consistent &middot; Affordable &middot; Quality</span>
+              </p>
+              <h1 class="hero-headline reveal-text" id="hero-headline">
+                Abu Siddiq
+              </h1>
+              <p class="hero-role-cycle" id="hero-role-cycle" aria-live="polite">
+                Video Editor
+              </p>
+              <p class="hero-subtext" id="hero-subtext">
+                My approach combines creativity with technical precision. Editing dynamic videos and crafting compelling Meta ads to maximize impact and engagement.
+              </p>
+              <div class="hero-ctas">
+                <a href="#projects" class="btn btn-primary">
+                  <span>Recent Works</span>
+                  <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                  <span>Get in Touch</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-silhouette-stage">
+              <div class="hero-silhouette-halo" aria-hidden="true"></div>
+              <img
+                src="/sillhoute.png"
+                alt="Abu Siddiq silhouette portrait"
+                class="hero-silhouette-img"
+                id="hero-silhouette-img"
+              />
+            </div>
+          </div>
+
+          <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+            <span class="scroll-label">Scroll</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Editorial Section Divider Marquee -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Consistent</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Affordable</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Quality</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Video Editor</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Meta ads creator</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Content Creator</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Consistent</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Affordable</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Quality</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Video Editor</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Meta ads creator</span>
+          <span class="meta-sep">&middot;</span>
+          <span>Content Creator</span>
+          <span class="meta-sep">&middot;</span>
+        </div>
+      </div>
+
+      <!-- SECTION 02 — ABOUT ME -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">01</span>
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Profile &amp; Craft</p>
+              <h2 class="section-title" id="about-heading">ABOUT ME</h2>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-media-col reveal-up">
+              <figure class="editorial-figure">
+                <div class="media-frame media-frame-portrait">
+                  <img
+                    src="/abu image.jpeg"
+                    alt="Abu"
+                    id="about-portrait-img"
+                    loading="lazy"
+                  />
+                  <div class="media-fallback" aria-hidden="true">
+                    <i data-lucide="user"></i>
+                    <span>Abu</span>
+                  </div>
+                </div>
+                <figcaption class="figure-caption" id="about-portrait-caption">
+                  Abu Siddiq &middot; Video Editor &amp; Meta Ads Creator
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="about-copy-col reveal-up">
+              <div class="about-identity">
+                <h3 class="about-name" id="about-name">Abu Siddiq</h3>
+                <p class="about-title" id="about-role">Video Editor &middot; Meta Ads Creator &middot; Content Creator</p>
+              </div>
+
+              <div class="about-prose" id="about-bio">
+                <!-- Exact preserved paragraphs populated by js/main.js -->
+              </div>
+
+              <div class="about-pillars" id="about-software-ledger">
+                <div>
+                  <h4 class="pillar-title">Platforms Using</h4>
+                  <p class="pillar-text" id="about-platforms-using">CapCut</p>
+                </div>
+                <div>
+                  <h4 class="pillar-title">Training In</h4>
+                  <p class="pillar-text" id="about-training-in">Adobe Premiere Pro</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verified Statistics Row -->
+          <div class="verified-stats-strip" id="verified-stats-strip">
+            <!-- Populated from SITE_CONFIG.stats -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — FEATURED VIDEO REEL -->
+      <section id="showreel" class="section section-surface">
+        <div class="container">
+          <div class="section-header section-header-split">
+            <div class="section-header-left">
+              <span class="section-index">02</span>
+              <div class="section-heading-group">
+                <p class="section-eyebrow">Featured Presentation</p>
+                <h2 class="section-title" id="showreel-title">Featured Video Work</h2>
+              </div>
+            </div>
+            <div class="section-meta-inline">
+              <span>Consistent &middot; Affordable</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Original Reel 01</span>
+            </div>
+          </div>
+
+          <div class="showreel-stage showreel-theater reveal-up">
+            <div
+              class="showreel-player-frame"
+              id="showreel-trigger"
+              role="button"
+              tabindex="0"
+              aria-label="Play Featured Video Work in Cinema Lightbox"
+            >
+              <video
+                id="showreel-preview-video"
+                src="/assets/video 1.mp4"
+                muted
+                loop
+                autoplay
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="showreel-scrim"></div>
+
+              <div class="showreel-overlay-top">
+                <span class="showreel-caption">Reel 01</span>
+                <div class="showreel-top-right">
+                  <span class="showreel-timecode tabular-nums" id="showreel-duration-badge">00:43</span>
+                  <button
+                    type="button"
+                    id="showreel-mute-btn"
+                    class="reel-inline-audio-btn"
+                    aria-label="Unmute featured reel"
+                    title="Unmute featured reel"
+                  >
+                    <i data-lucide="volume-x" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="showreel-overlay-bottom">
+                <span class="showreel-play-pill-action">
+                  <i data-lucide="maximize-2" aria-hidden="true"></i>
+                  <span>Fullscreen Player</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="showreel-details-col">
+              <p class="showreel-detail-kicker">Full-Frame 9:16 Vertical Presentation</p>
+              <h3 class="showreel-detail-title">Featured Reel 01</h3>
+              <p class="showreel-summary-copy" id="showreel-summary">
+                Primary featured reel from the original portfolio collection, displayed at its full vertical frame without cropping. Launch the cinema player for sound, timeline scrubbing, and fullscreen playback.
+              </p>
+              <div class="showreel-detail-meta">
+                <span>Format: 9:16 Vertical MP4</span>
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                <span>Platform: CapCut</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                onclick="document.getElementById('showreel-trigger')?.click()"
+              >
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span>Play With Audio &amp; Controls</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — RECENT WORKS (ALL 5 ORIGINAL VIDEO ASSETS) -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header section-header-split">
+            <div class="section-header-left">
+              <span class="section-index">03</span>
+              <div class="section-heading-group">
+                <p class="section-eyebrow">Video Portfolio Archive</p>
+                <h2 class="section-title">RECENT WORKS</h2>
+              </div>
+            </div>
+            <p class="gallery-count tabular-nums" id="project-count" aria-live="polite"></p>
+          </div>
+
+          <p class="section-disclosure">
+            All 5 original video works preserved from the reference portfolio. Hover any card to preview motion, or click to watch with audio and keyboard controls (Space to pause, M to mute, Left/Right arrows to switch).
+          </p>
+
+          <div class="projects-grid" id="projects-grid">
+            <!-- Populated dynamically by js/projects.js -->
+          </div>
+
+          <div class="projects-mobile-nav" aria-label="Swipe through recent works">
+            <span class="projects-swipe-hint">
+              <span id="projects-carousel-status" class="tabular-nums">1 / 5</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Swipe reels</span>
+            </span>
+            <div class="projects-mobile-arrows">
+              <button type="button" id="projects-prev-btn" class="icon-btn" aria-label="Previous reel">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="projects-next-btn" class="icon-btn" aria-label="Next reel">
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05 — ADVERTISING SPECIALIZATION (META ADS + EDITABLE GOOGLE ADS) -->
+      <section id="advertising" class="section section-surface">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">04</span>
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Advertising Specialization</p>
+              <h2 class="section-title">Meta Ads &amp; Campaign Expansion</h2>
+            </div>
+          </div>
+
+          <div class="ads-specialization-grid" id="ads-specialization-grid">
+            <!-- Populated dynamically by js/gallery.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06 — SKILLS, PLATFORMS & SERVICES -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">05</span>
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Tools &amp; Services</p>
+              <h2 class="section-title">Platforms, Training &amp; Offerings</h2>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skills-and-services-grid">
+            <!-- Populated dynamically by js/main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07 — GET IN TOUCH & FOOTER -->
+      <section id="contact" class="section section-surface contact-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">06</span>
+            <div class="section-heading-group">
+              <p class="section-eyebrow">Connect &amp; Collaborate</p>
+              <h2 class="section-title" id="contact-headline">GET IN TOUCH</h2>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info-col">
+              <p class="contact-lead" id="contact-lead">
+                Let's work together to bring your vision to life. Connect directly through Instagram, LinkedIn, or WhatsApp.
+              </p>
+
+              <div class="contact-stats-inline" id="contact-stats-inline">
+                <!-- Populated with 30+ Hired Works / 500+ Completed Works -->
+              </div>
+
+              <div class="social-block">
+                <span class="channel-label">Direct Channels</span>
+                <div class="social-links-vertical" id="social-links-list">
+                  <!-- Populated from SITE_CONFIG.contact.socials -->
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-col">
+              <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-row">
+                  <label for="contact-name" class="form-label">Name</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    class="form-input"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                  <label for="contact-email" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="error-email" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                  <label for="contact-service" class="form-label">Service Required</label>
+                  <select id="contact-service" name="service" class="form-input select-control" required>
+                    <option value="">Select a service...</option>
+                  </select>
+                  <span class="field-error" id="error-service" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                  <label for="contact-message" class="form-label">Project Details</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    class="form-input form-textarea"
+                    placeholder="Tell me about your video or Meta ads goals..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="error-message" role="alert"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg" id="contact-submit-btn">
+                    <span>Prepare Inquiry</span>
+                    <i data-lucide="send" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="#hero" class="nav-brand">
+              <img src="/LOGO.png" alt="" class="nav-brand-logo" aria-hidden="true" />
+              <span id="footer-brand-name">Abu Siddiq</span>
+            </a>
+            <p class="footer-tagline" id="footer-tagline">
+              Consistent &middot; Affordable &middot; Quality
+            </p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer Navigation">
+            <a href="#about">About Me</a>
+            <a href="#showreel">Featured Reel</a>
+            <a href="#projects">Recent Works</a>
+            <a href="#advertising">Meta Ads</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Get in Touch</a>
+          </nav>
+
+          <div class="footer-utilities">
+            <button type="button" class="btn btn-outline btn-sm theme-toggle-trigger" id="footer-theme-toggle">
+              <i data-lucide="sun-moon" aria-hidden="true"></i>
+              <span class="theme-toggle-text">Dark Theme</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm scroll-top-trigger" id="footer-scroll-top">
+              <i data-lucide="arrow-up" aria-hidden="true"></i>
+              <span>Back to Top</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright-text" id="footer-copyright">
+            &copy; 2026 Abu Siddiq. All rights reserved.
+          </p>
+          <p class="footer-note">
+            <a href="https://mugil-page.netlify.app" target="_blank" rel="noopener noreferrer" id="footer-original-credit">
+              Original Reference Credit: Mugil
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Quick Controls (Theme Toggle + Scroll-To-Top) -->
+    <div class="floating-dock" aria-label="Quick page controls">
+      <button
+        type="button"
+        id="floating-theme-btn"
+        class="dock-btn theme-toggle-trigger"
+        aria-label="Toggle dark or light theme"
+        title="Toggle dark or light theme"
+      >
+        <i data-lucide="moon" class="theme-icon-moon" aria-hidden="true"></i>
+        <i data-lucide="sun" class="theme-icon-sun" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        id="scroll-top-btn"
+        class="dock-btn dock-scroll-top"
+        aria-label="Scroll to top"
+        title="Scroll to top"
+      >
+        <i data-lucide="arrow-up" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Video Lightbox Modal -->
+    <div
+      id="video-lightbox"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog-video">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <p class="modal-eyebrow" id="lightbox-meta"></p>
+            <h3 class="modal-title" id="lightbox-title">Recent Work</h3>
+          </div>
+          <div class="lightbox-header-actions">
+            <button type="button" id="lightbox-prev" class="icon-btn" aria-label="Previous video">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="lightbox-next" class="icon-btn" aria-label="Next video">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="lightbox-close" class="icon-btn" aria-label="Close video player">
+              <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-stage" id="lightbox-stage">
+          <div id="lightbox-native-wrap" class="lightbox-native-wrap">
+            <video id="lightbox-video-el" class="lightbox-video-el" playsinline loop></video>
+          </div>
+
+          <div class="video-controls-bar" id="video-controls-bar">
+            <button type="button" id="vc-play-btn" class="vc-btn" aria-label="Play or pause video">
+              <i data-lucide="pause" aria-hidden="true"></i>
+            </button>
+            <span class="vc-timecode tabular-nums" id="vc-current-time">00:00</span>
+            <input
+              type="range"
+              id="vc-seek"
+              class="vc-seek"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Seek video timeline"
+            />
+            <span class="vc-timecode tabular-nums" id="vc-duration-time">00:00</span>
+            <button type="button" id="vc-mute-btn" class="vc-btn" aria-label="Mute or unmute video">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="vc-fullscreen-btn" class="vc-btn" aria-label="Toggle fullscreen">
+              <i data-lucide="maximize" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-footer-info">
+          <p class="lightbox-description" id="lightbox-description"></p>
+          <p class="lightbox-tools" id="lightbox-tools"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
